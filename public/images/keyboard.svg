@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" fill="none">
+  <defs>
+    <linearGradient id="board" x1="86" x2="355" y1="95" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#394864"/>
+      <stop offset="1" stop-color="#202D43"/>
+    </linearGradient>
+    <linearGradient id="key" x1="110" x2="330" y1="119" y2="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF2F8"/>
+      <stop offset="1" stop-color="#BBC8DB"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="220" cy="267" fill="#3B4D6C" opacity=".15" rx="175" ry="14"/>
+  <path d="m88 73 264 21c9 1 16 8 16 17v127c0 10-8 17-18 17H89c-10 0-18-8-18-18V91c0-11 7-19 17-18Z" fill="url(#board)"/>
+  <path d="m88 73 264 21c9 1 16 8 16 17v9L71 101v-10c0-11 7-19 17-18Z" fill="#52627D"/>
+  <g fill="url(#key)">
+    <rect x="91" y="119" width="31" height="22" rx="5" transform="rotate(4 91 119)"/>
+    <rect x="129" y="122" width="31" height="22" rx="5" transform="rotate(4 129 122)"/>
+    <rect x="167" y="125" width="31" height="22" rx="5" transform="rotate(4 167 125)"/>
+    <rect x="205" y="128" width="31" height="22" rx="5" transform="rotate(4 205 128)"/>
+    <rect x="243" y="131" width="31" height="22" rx="5" transform="rotate(4 243 131)"/>
+    <rect x="281" y="134" width="31" height="22" rx="5" transform="rotate(4 281 134)"/>
+    <rect x="319" y="137" width="31" height="22" rx="5" transform="rotate(4 319 137)"/>
+    <rect x="86" y="151" width="39" height="22" rx="5" transform="rotate(4 86 151)"/>
+    <rect x="132" y="154" width="31" height="22" rx="5" transform="rotate(4 132 154)"/>
+    <rect x="170" y="157" width="31" height="22" rx="5" transform="rotate(4 170 157)"/>
+    <rect x="208" y="160" width="31" height="22" rx="5" transform="rotate(4 208 160)"/>
+    <rect x="246" y="163" width="31" height="22" rx="5" transform="rotate(4 246 163)"/>
+    <rect x="284" y="166" width="31" height="22" rx="5" transform="rotate(4 284 166)"/>
+    <rect x="322" y="169" width="34" height="22" rx="5" transform="rotate(4 322 169)"/>
+    <rect x="83" y="184" width="48" height="21" rx="5" transform="rotate(4 83 184)"/>
+    <rect x="138" y="188" width="31" height="21" rx="5" transform="rotate(4 138 188)"/>
+    <rect x="176" y="191" width="31" height="21" rx="5" transform="rotate(4 176 191)"/>
+    <rect x="214" y="194" width="31" height="21" rx="5" transform="rotate(4 214 194)"/>
+    <rect x="252" y="197" width="31" height="21" rx="5" transform="rotate(4 252 197)"/>
+    <rect x="290" y="200" width="62" height="21" rx="5" transform="rotate(4 290 200)"/>
+  </g>
+  <rect x="170" y="229" width="103" height="7" rx="3.5" fill="#687A99" opacity=".55"/>
+  <path d="M101 112h22M326 128h18" stroke="#AFC0DC" stroke-linecap="round" stroke-width="3" opacity=".7"/>
+</svg>
