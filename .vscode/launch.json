@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run PHP API (WAMP MySQL)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "php -S 127.0.0.1:8000 -t public public\\index.php",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Development Server \\(http://127\\.0\\.0\\.1:([0-9]+)\\) started",
+        "uriFormat": "http://127.0.0.1:%s/",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
