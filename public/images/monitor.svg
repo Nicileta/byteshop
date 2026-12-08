@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" fill="none">
+  <defs>
+    <linearGradient id="display" x1="108" x2="331" y1="51" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D88FF"/>
+      <stop offset="1" stop-color="#465AC8"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="199" x2="251" y1="242" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EEF6"/>
+      <stop offset="1" stop-color="#AAB8CB"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="219" cy="320" fill="#405276" opacity=".15" rx="138" ry="13"/>
+  <rect x="58" y="39" width="324" height="218" rx="19" fill="#7787A4"/>
+  <rect x="67" y="48" width="306" height="195" rx="12" fill="#18273F"/>
+  <rect x="79" y="60" width="282" height="171" rx="6" fill="url(#display)"/>
+  <circle cx="220" cy="54" r="2" fill="#C4CFDF"/>
+  <path d="M80 193c42-42 69-49 104-24 34 24 61 24 97-10 23-22 49-27 80-21v94H80v-39Z" fill="#90E2D6" opacity=".78"/>
+  <path d="M210 257h20l15 47h-50l15-47Z" fill="url(#stand)"/>
+  <path d="M169 302c0-5 4-9 9-9h84c5 0 9 4 9 9v5H169v-5Z" fill="#B3C0D2"/>
+  <path d="M154 307h132c7 0 12 4 12 8v3H142v-3c0-4 5-8 12-8Z" fill="#8B9AB2"/>
+  <path d="M85 54h24" stroke="#9EAED0" stroke-linecap="round" stroke-width="3" opacity=".7"/>
+</svg>
