@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>ByteShop — produse tech</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="ByteShop, pagina principala">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-copy">byte<span>shop</span><small>TEHNOLOGIE PENTRU ZI DE ZI</small></span>
+    </a>
+    <div class="account-controls">
+      <button class="button button-light" id="open-auth-dialog" type="button">Logare</button>
+      <div class="user-controls" id="user-controls" hidden>
+        <span class="user-badge" id="user-badge"></span>
+        <button class="button button-light" id="logout-button" type="button">Deconectare</button>
+      </div>
+      <button class="button button-dark" id="open-product-dialog" type="button" hidden>
+        <span aria-hidden="true">＋</span> Adauga produs
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> CATALOG CONECTAT LA WAMP</p>
+        <h1 id="hero-title">Tehnologie buna.<br><span>Mai simplu.</span></h1>
+        <p class="hero-description">Descopera produsele din catalogul nostru, cu stocul si preturile actualizate direct din baza de date.</p>
+        <a class="hero-link" href="#catalog">Exploreaza produsele <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <img src="/images/laptop.svg" alt="">
+        <span class="hero-sparkle sparkle-one">✦</span>
+        <span class="hero-sparkle sparkle-two">✳</span>
+      </div>
+      <div class="hero-caption"><span class="caption-line"></span> Selectie tech, pe gustul tau</div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-muted">ALEGE CE TI SE POTRIVESTE</p>
+          <h2 id="catalog-title">Catalogul nostru<span class="heading-period">.</span></h2>
+        </div>
+        <p class="catalog-count" id="catalog-count">Se incarca produsele...</p>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Cauta produse</span>
+          <input id="search-input" type="search" placeholder="Cauta un produs..." autocomplete="off">
+          <kbd>⌕</kbd>
+        </label>
+        <label class="sort-box">
+          <span>Sorteaza:</span>
+          <select id="sort-select" aria-label="Sorteaza produsele">
+            <option value="name">Nume A–Z</option>
+            <option value="price-low">Pret crescator</option>
+            <option value="price-high">Pret descrescator</option>
+            <option value="stock">Stoc disponibil</option>
+          </select>
+        </label>
+      </div>
+
+      <nav class="category-filters" id="category-filters" aria-label="Filtreaza dupa categorie"></nav>
+      <p class="results-label" id="results-label" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h3 id="empty-title">Nu am gasit produse</h3>
+        <p id="empty-message">Incearca alt termen de cautare sau selecteaza alta categorie.</p>
+        <button class="button button-light" id="reset-filters" type="button">Reseteaza filtrele</button>
+      </div>
+      <div class="error-state" id="load-error" role="alert" hidden>
+        <strong>Catalogul nu s-a putut incarca.</strong>
+        <span id="load-error-message"></span>
+        <button class="button button-light" id="retry-load" type="button">Incearca din nou</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-small" href="/" aria-label="ByteShop">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-copy">byte<span>shop</span></span>
+    </a>
+    <p>Produse, preturi si stocuri incarcate din baza de date locala.</p>
+    <span class="footer-status"><span class="status-dot"></span> API activ</span>
+  </footer>
+
+  <dialog class="product-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <div class="product-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow eyebrow-muted">BINE AI VENIT LA BYTESHOP</p>
+          <h2 id="auth-dialog-title">Contul tau<span class="heading-period">.</span></h2>
+        </div>
+        <button class="icon-button" id="close-auth-dialog" type="button" aria-label="Inchide">×</button>
+      </div>
+      <div class="auth-switch" role="tablist" aria-label="Tipul formularului">
+        <button class="auth-switch-button active" id="show-login" type="button" role="tab" aria-selected="true">Logare</button>
+        <button class="auth-switch-button" id="show-register" type="button" role="tab" aria-selected="false">Cont nou</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <label class="form-field">
+          <span>Email</span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" required>
+        </label>
+        <label class="form-field">
+          <span>Parola</span>
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="button button-dark submit-button" type="submit">Intra in cont <span aria-hidden="true">→</span></button>
+      </form>
+      <form class="auth-form" id="register-form" hidden>
+        <label class="form-field">
+          <span>Numele tau</span>
+          <input name="name" type="text" maxlength="80" autocomplete="name" required>
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input name="email" type="email" maxlength="254" autocomplete="email" required>
+        </label>
+        <label class="form-field">
+          <span>Parola (minimum 8 caractere)</span>
+          <input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        </label>
+        <p class="auth-note">Conturile noi au rol de utilizator. Administratorul se configureaza din MySQL WAMP.</p>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <button class="button button-dark submit-button" type="submit">Creeaza cont <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <form class="product-form" id="product-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow eyebrow-muted">ADAUGA IN CATALOG</p>
+          <h2 id="dialog-title">Produs nou<span class="heading-period">.</span></h2>
+        </div>
+        <button class="icon-button" id="close-product-dialog" type="button" aria-label="Inchide">×</button>
+      </div>
+      <label class="form-field">
+        <span>Numele produsului</span>
+        <input name="name" type="text" maxlength="120" placeholder="Ex.: Boxa portabila" required>
+      </label>
+      <div class="form-row">
+        <label class="form-field">
+          <span>Pret (lei)</span>
+          <input name="price" type="number" min="0" max="99999999.99" step="0.01" placeholder="0.00" required>
+        </label>
+        <label class="form-field">
+          <span>Stoc</span>
+          <input name="stock" type="number" min="0" max="4294967295" step="1" placeholder="0" required>
+        </label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="button button-dark submit-button" id="submit-product" type="submit">Salveaza produsul <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
